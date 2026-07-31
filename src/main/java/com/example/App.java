@@ -1,0 +1,48 @@
+package com.example;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class App {
+
+    public static String getPermutation(int n, int k) {
+        List<Integer> numbers = new ArrayList<>();
+        int[] fact = new int[n + 1];
+
+        fact[0] = 1;
+
+        for (int i = 1; i <= n; i++) {
+            fact[i] = fact[i - 1] * i;
+            numbers.add(i);
+        }
+
+        k--; // Convert to 0-based index
+
+        StringBuilder result = new StringBuilder();
+
+        for (int i = n; i >= 1; i--) {
+            int index = k / fact[i - 1];
+            result.append(numbers.get(index));
+            numbers.remove(index);
+            k %= fact[i - 1];
+        }
+
+        return result.toString();
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter n: ");
+        int n = sc.nextInt();
+
+        System.out.print("Enter k: ");
+        int k = sc.nextInt();
+
+        System.out.println("Kth Permutation: " + getPermutation(n, k));
+
+        sc.close();
+    }
+}
